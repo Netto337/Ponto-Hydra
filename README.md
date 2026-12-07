@@ -1,3 +1,19 @@
+# Hydra Ponto Digital V2.2 — usabilidade e almoço da portaria
+
+## Atualização incremental (07/12/2026)
+
+1. Confirme backup restaurável do Supabase e preserve a versão atual do GitHub.
+2. Execute `0026_03_v22_almocos_portaria` fornecido no chat, antes de publicar. A migração usa as tabelas e RPCs V2.1 existentes; não atribui horários a funcionários. O modelo genérico original só é reaproveitado se estiver intacto e sem vinculações. As novas variações são rascunhos com retorno sugerido uma hora depois (11–12, 12–13, 13–14), a confirmar pelo administrador. O noturno não foi alterado.
+3. Envie os arquivos atualizados do ZIP para a raiz de uma branch de teste. Para a V2.1 já publicada, bastam `index.html`, `app.js` e `style.css`; a versão do cache foi alterada para 2.2. O pacote completo conserva `afd.js`, `icons.js`, `config.js` e workflow original. Não é necessário alterar o workflow.
+4. Na interface, abra Categorias → Vincular funcionários (ou Modelos e horários). Escolha o modelo, confira a data do primeiro plantão A e B, confirme o intervalo nos modelos pendentes, marque os funcionários e atribua turmas em lote. A aplicação salva novas vigências. Modelos com conflito de vigência não podem ser aplicados. Alterar o modelo não reaplica jornadas automaticamente.
+5. Confira também os atalhos do painel, filtros da equipe e benefícios, histórico e login do síndico. Só publique em main após validação.
+
+## Testes da V2.2
+
+Sintaxe Node e testes Chromium com Supabase simulado: grupos de almoço de portaria, bloqueio de modelos pendentes, edição e confirmação, filtros por nome/estado, seleção e atribuição A/B, datas alternadas, payload RPC, atalho por funcionário, cópia de horários semanais, histórico, atalhos do painel, busca de benefícios e menu exclusivo do síndico. Não houve execução no Supabase real nem teste com usuários reais. Não foram alterados motores de cálculo, permissões, importador AFD ou valores de benefício. A migração 0026.03 ainda precisa ser executada no banco real.
+
+---
+
 # Hydra Ponto Digital V2 — integração 0026
 
 Desenvolvido por NexaLink Tecnologia. Base: código Ponto-Hydra recebido (commit e3563af2a94e5ec7608bcdfe72d889e30ebef2ba) e protótipo visual V2 aprovado.
@@ -11,7 +27,7 @@ Desenvolvido por NexaLink Tecnologia. Base: código Ponto-Hydra recebido (commit
 
 ## Validação 0027 sugerida
 
-- Login administrador; conferir os 4 funcionários e 45 marcações na base observada antes da integração (os números podem mudar com novas importações).
+- Login administrador; conferir os 37 funcionários (35 ativos) e 393 marcações observados no teste 0027.01 (os números podem mudar com novas importações).
 - Frequência: escolher período com registros reais, verificar as batidas com o AFD original. A V2 retorna apuração preliminar; jornadas não configuradas aparecem como pendência.
 - Jornadas: configurar horários e vigência reais de um funcionário, validar a carga prevista e histórico. Não apagar a jornada antiga.
 - Benefícios: escolher funcionário, informar VT/VA reais e data de vigência, verificar histórico e cálculo. A mesma vigência não pode ser regravada pela RPC atual; correção dessa mesma data exige evolução controlada do banco. Sábados/domingos/feriados são regras individuais, não gatilhos por duração do turno.
